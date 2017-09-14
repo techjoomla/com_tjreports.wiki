@@ -1,44 +1,44 @@
-**Sample plugin for Example Report -**
+**Sample plugin for Example Report -**  
 
-Folder structure -
+Folder structure -  
 
-`examplereport`
-`|- examplereport.xml`
-`|- examplereport.php`
-`|- language`
-`|-- en-GB`
-`|--- en-GB.plg_tjreports_examplereport.ini`
-`|--- en-GB.plg_tjreports_examplereport.sys.ini`
+`examplereport`  
+`|- examplereport.xml`    
+`|- examplereport.php`  
+`|- language`  
+`|-- en-GB`  
+`|--- en-GB.plg_tjreports_examplereport.ini`  
+`|--- en-GB.plg_tjreports_examplereport.sys.ini`  
 
-***
+***  
 
-**examplereport.xml**
+**examplereport.xml**  
 
-`<?xml version="1.0" encoding="utf-8"?>`
-`<extension version="3.1" type="plugin" group="tjreports" method="upgrade">`
-`<name>PLG_TJREPORTS_EXAMPLEREPORT</name>`
-`<author>Techjoomla</author>`
-`<creationDate>17th June 2016</creationDate>`
-`<copyright>(C)techjoomla.com</copyright>`
-`<license>http://www.gnu.org/copyleft/gpl.html GNU/GPL</license>`
-`<authorEmail>contact@techjoomla.com</authorEmail>`
-`<authorUrl>www.techjoomla.com</authorUrl>`
-`<version>1.0.0</version>`
-`<description>PLG_TJREPORTS_EXAMPLEREPORT_DESC</description>`
-	`<files>`
-		`<filename plugin="examplereport">examplereport.php</filename>`
-		`<filename>index.html</filename>`
-		`<folder>language</folder>`
-	`</files>`
-`</extension>`
+`<?xml version="1.0" encoding="utf-8"?>`  
+`<extension version="3.1" type="plugin" group="tjreports" method="upgrade">`  
+`<name>PLG_TJREPORTS_EXAMPLEREPORT</name>`  
+`<author>Techjoomla</author>`  
+`<creationDate>17th June 2016</creationDate>`  
+`<copyright>(C)techjoomla.com</copyright>`  
+`<license>http://www.gnu.org/copyleft/gpl.html GNU/GPL</license>`  
+`<authorEmail>contact@techjoomla.com</authorEmail>`  
+`<authorUrl>www.techjoomla.com</authorUrl>`  
+`<version>1.0.0</version>`  
+`<description>PLG_TJREPORTS_EXAMPLEREPORT_DESC</description>`  
+	`<files>`  
+		`<filename plugin="examplereport">examplereport.php</filename>`  
+		`<filename>index.html</filename>`  
+		`<folder>language</folder>`  
+	`</files>`  
+`</extension>`  
 
-***
+***  
 
-**Examplereport.php**
+**Examplereport.php**  
 
 
-	<?php
-	// No direct access
+	<?php  
+	// No direct access  
 	defined('_JEXEC') or die('Restricted access');
 
 	//Include TJReport Model
