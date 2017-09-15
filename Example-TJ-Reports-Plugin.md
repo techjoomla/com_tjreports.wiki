@@ -237,4 +237,30 @@ Folder structure -
 	}
 
 
+Plugin configuration options -
+{
+   "filter_order":"name", // Default filter column  
+   "filter_order_Dir":"ASC", // default filter direction  
+   "limit":"20", // filter limit  
+   "showHideColumns":[ // which columns to show in show/hide dropdown. It must be a subset of colToshow(next option)  
+      "attempt",  
+      "name",  
+      "username",  
+      "usergroup",  
+      "time_spent",  
+      "lesson_status",  
+      "score",  
+      "last_accessed_on"  
+   ],  
+   "colToshow":{ // which columns to display  
+      "attempt": true, // true and false will decide whether it will be displayed by default or not.  
+      "name":true,  
+      "username":true,  
+      "usergroup":false,  
+      "time_spent":true,  
+      "lesson_status":true,  
+      "score":true,  
+      "last_accessed_on":true  
+   }  
+}  
 
