@@ -5,6 +5,11 @@ TJReport has plugins that let you index the custom fields data created using Joo
 Below are steps for adding user fields into an existing report.
 Eg: For a plugin named `mytjreportplugin`, open plugin entry file `mytjreportplugin.php`
 
+## Steps
+1. [Setup custom fields columns](#step-1-setup-custom-fields-columns)
+1. [Setup custom fields filters](#step-2-setup-custom-fields-filters)
+1. [Change getListQuery to add join on the `customFieldsTable`](step-3-change-getllistquery-to-add-join-on-the-customfieldstable)
+
 ## Step 1: Setup custom fields columns
 
 Change constructor from
@@ -22,7 +27,7 @@ public function __construct($config = array())
 
 to below
 
-```
+```php
 public function __construct($config = array())
 {
 	// Joomla fields integration - Define custom fields table, alias
@@ -46,13 +51,13 @@ In step 1, we define
 - `customFieldsTableAlias`, 
 - we set if `customFieldsTableExists`
 
-We also call parent method to setCustomFieldsColumns()
+We also call the parent method `setCustomFieldsColumns()` which sets up columns from custom fields to be displayed on the report.
 
 ## Step 2: Setup custom fields filters
 
 Change code from
 
-```
+```php
 public function displayFilters()
 {
 	// Set filters code here
@@ -71,7 +76,7 @@ public function displayFilters()
 
 to
 
-```
+```php
 public function displayFilters()
 {
 	// Set filters code here
@@ -90,3 +95,57 @@ public function displayFilters()
 	return $dispFilters;
 }
 ```
+
+In step 2, we call the parent method `setCustomFieldsDisplayFilters()`, which sets up filters for columns from custom fields to be displayed on the report.
+
+## Step 3: Change getListQuery to add join on the `customFieldsTable`
+
+Change code from
+
+```php
+protected function getListQuery()
+{
+	$db    = $this->_db;
+	$query = parent::getListQuery();
+
+	$query->select('c.title, a.params,a.element_url,a.parent_id');
+	$query->from('`#__tjlms_activities` AS a');
+	
+	// Query code goes here .....
+
+	return $query;
+}
+```
+
+to
+
+```php
+protected function getListQuery()
+{
+	$db    = $this->_db;
+	$query = parent::getListQuery();
+
+	$query->select('c.title, a.params,a.element_url,a.parent_id');
+	$query->from('`#__tjlms_activities` AS a');
+	
+	// Query code goes here .....
+
+	// Joomla fields integration - Get custom fields data
+	if ($this->customFieldsTableExists)
+	{
+		$query->select(array($this->customFieldsTableAlias . '.*'));
+		$query->join(
+			'LEFT', $db->quoteName($this->customFieldsTable, $this->customFieldsTableAlias) .
+			' ON ' . $db->quoteName($this->customFieldsTableAlias . '.record_id') . ' = ' . $db->quoteName('a.actor_id')
+		);	
+	}
+	
+	return $query;
+}
+```
+
+In step 3, we do query join on the custom fields table's **`record_id`** column and with the other DB table plugin mainly runs the report on.
+
+## Conclusion
+
+That's it, with step 1 - 3, you will be able to easily add columns, filters, sorting on the columns form the Joomla user's custom fields.
