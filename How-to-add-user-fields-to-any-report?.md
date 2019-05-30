@@ -3,7 +3,7 @@
 TJReport has plugins that let you index the custom fields data created using Joomla's com_fields component
 
 Below are steps for adding user fields into an existing report.
-Eg: mytjreportplugin.php, open plugin entry file mytjreportplugin.php
+Eg: For a plugin named `mytjreportplugin`, open plugin entry file `mytjreportplugin.php`
 
 ## Step 1: Setup custom fields columns
 
