@@ -37,7 +37,8 @@ public function __construct($config = array())
 		// Columns setup here
 	);
 
-	// Joomla fields integration - Call parent function to set custom fields columns
+	// Joomla fields integration
+    // Call parent function to set custom fields columns
 	$this->setCustomFieldsColumns();
 	
 	parent::__construct($config);
@@ -87,7 +88,8 @@ public function displayFilters()
 		)
 	);
 
-	// Joomla fields integration - Call parent function to set filters for custom fields
+	// Joomla fields integration
+    // Call parent function to set filters for custom fields
 	$this->setCustomFieldsDisplayFilters($dispFilters);
 	
 	return $dispFilters;
@@ -128,7 +130,8 @@ protected function getListQuery()
 	
 	// Query code goes here .....
 
-	// Joomla fields integration - Get custom fields data
+	// Joomla fields integration
+    // Get custom fields data
 	if ($this->customFieldsTableExists)
 	{
 		$query->select(array($this->customFieldsTableAlias . '.*'));
