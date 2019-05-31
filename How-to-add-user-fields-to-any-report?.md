@@ -130,22 +130,38 @@ protected function getListQuery()
 	
 	// Query code goes here .....
 
-	// Joomla fields integration
-    // Get custom fields data
-	if ($this->customFieldsTableExists)
+	// Joomla fields integration - Get custom fields data
+	// Proceed if table eixists, and at least one custom field is seleced for showing
+	if ($this->customFieldsTableExists && !empty($this->customFieldsTableColumnsForQuery))
 	{
-		$query->select(array($this->customFieldsTableAlias . '.*'));
-		$query->join(
-			'LEFT', $db->quoteName($this->customFieldsTable, $this->customFieldsTableAlias) .
-			' ON ' . $db->quoteName($this->customFieldsTableAlias . '.record_id') . ' = ' . $db->quoteName('a.actor_id')
-		);	
+		// Since in actual query columns are used as tablealias.columnname,
+		// Lets build such array
+		$customFieldColumns = array();
+
+		foreach ($this->customFieldsTableColumnsForQuery as $cfc)
+		{
+			$customFieldColumns[] = $this->customFieldsTableAlias . '.' . $cfc;
+		}
+
+		// If at least one custom field is seleced for showing, select record_id column as well
+		if (!empty($customFieldColumns))
+		{
+			$customFieldColumns[] = $this->customFieldsTableAlias . '.record_id';
+
+			$query->select($db->quoteName($customFieldColumns));
+			$query->join(
+				'LEFT', $db->quoteName($this->customFieldsTable, $this->customFieldsTableAlias) .
+				' ON ' . $db->quoteName($this->customFieldsTableAlias . '.record_id') . ' = ' . $db->quoteName('lt.user_id')
+			);
+		}
 	}
-	
+
 	return $query;
 }
 ```
 
 In step 3, we do query join on the custom fields table's **`record_id`** column and with the other DB table plugin mainly runs the report on.
+**Don't forget to use the correct column to join on eg. in above case `lt.user_id`**
 
 ## Conclusion
 
