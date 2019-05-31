@@ -161,6 +161,7 @@ protected function getListQuery()
 ```
 
 In step 3, we do query join on the custom fields table's **`record_id`** column and with the other DB table plugin mainly runs the report on.
+
 **Don't forget to use the correct column to join on eg. in above case `lt.user_id`**
 
 ## Conclusion
