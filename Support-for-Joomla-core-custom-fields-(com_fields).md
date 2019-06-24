@@ -1,4 +1,4 @@
-### Field type support for com_fields
+### com_fields's field type support in TJReports
 
 | com_field field type  | tjreport indexer table column type | how / what indexer stores values for this | what type of filter in tjreports used for this |
 | ------------- | ------------- | ------------- | ------------- |
@@ -8,11 +8,11 @@
 | editor | text  | save user entered  | text / equal match  |
 | integer | int (11)  | save user entered  | select / equal match  |
 | list | varchar (255)  | save TEXT and not VALUE  | select / equal match  |
-| imagelist | not supported  | NA  | NA  |
-| media | not supported   | NA  | NA  |
+| imagelist | _not supported_  | NA  | NA  |
+| media | _not supported_   | NA  | NA  |
 | radio | varchar (255)  | save TEXT and not VALUE  | select / equal match  |
-| repeatable | not supported   | NA  | NA  |
-| sql | not supported   | NA  | NA  |
+| repeatable | _not supported_   | NA  | NA  |
+| sql | text | save TEXT and not VALUE  | text / equal match  |
 | text | text  | save user entered  | text / equal match  |
 | textarea | text  | save user entered  | text / equal match  |
 | url | varchar (250) [based on joomla weblinks table]  | save user entered  | text / equal match  |
@@ -21,10 +21,7 @@
 
 ### Database table used for this (indexed data)
 
-* Every tjreport plugin will rely on a certain table where custom fields data is stored in rows (1 record per row)
+* Every `tjreport` plugin will rely on a certain table where custom fields data is stored in rows (1 record per row)
   * eg. If `context` is `com_users.user` -> table name should be `#__tjreports_com_users_user`
-* Two columns which are needed it are both int (11) in this example 
-  * `primary key` & 
-  * `record_id` 
-* Primary key of this table will be named as `tjr_[first letter of context var splitted after '_' ]_id` 
-  * eg. for context as `com_users.user` => `tjr_cuu_id`
+* Column which is needed here in this example is
+  * `record_id` *int (11)*
